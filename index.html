@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Baba Dhaba | Table 1 - Order & Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0e;
+      --card: #16161a;
+      --card-light: #1f1f25;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f5f5f7;
+      --muted: #9ca3af;
+      --green: #22c55e;
+      --border: #27272f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Outfit', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 110px; line-height: 1.45; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, #1b1810 0%, var(--bg) 100%);
+      padding: 20px 16px 14px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(10px);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; color: var(--gold); letter-spacing: 0.3px; }
+    .brand p { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .table-badge {
+      background: var(--gold);
+      color: #0c0c0e;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      background: var(--card);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active { background: var(--gold); color: #0c0c0e; }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 14px 16px; }
+
+    /* Search & Categories */
+    .search-box {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--gold); }
+
+    .cat-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .cat-bar::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+
+    /* Menu Cards */
+    .section-title {
+      font-size: 0.95rem;
+      color: var(--gold);
+      margin: 14px 0 8px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .menu-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .veg-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border: 1.5px solid var(--green);
+      border-radius: 3px;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .veg-dot::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+    .item-name { font-size: 0.96rem; font-weight: 600; }
+    .item-desc { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .item-price { font-size: 0.95rem; font-weight: 700; color: var(--gold); margin-top: 5px; }
+
+    .add-btn {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 7px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--gold);
+      color: #0c0c0e;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .qty-box button {
+      background: none;
+      border: none;
+      color: #0c0c0e;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 22px;
+    }
+
+    /* Sticky Cart Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 572px;
+      background: linear-gradient(90deg, #c9a227, #e6c65c);
+      color: #0c0c0e;
+      padding: 13px 18px;
+      border-radius: 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+      cursor: pointer;
+    }
+    .cart-bar.show { display: flex; }
+
+    /* Checkout Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: var(--card);
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 20px 16px 26px;
+      border-top: 1px solid var(--gold);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { font-size: 1.1rem; color: var(--gold); }
+    .close-btn {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 14px 0;
+    }
+
+    .label { display: block; font-size: 0.82rem; color: var(--muted); margin: 12px 0 6px; }
+    .input, .textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .input:focus, .textarea:focus { border-color: var(--gold); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .chip {
+      background: var(--card-light);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.76rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .chip.selected { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+
+    /* Payment Options */
+    .pay-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+    .pay-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .pay-card.selected { border-color: var(--gold); background: var(--gold-soft); }
+    .pay-card strong { display: block; font-size: 0.88rem; color: var(--text); }
+    .pay-card span { font-size: 0.74rem; color: var(--muted); }
+
+    .upi-box {
+      display: none;
+      margin-top: 12px;
+      background: #101814;
+      border: 1px solid #1f4d34;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+    }
+    .upi-box.show { display: block; }
+    .upi-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--green);
+      color: #06210f;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #0c0c0e;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-top: 16px;
+      cursor: pointer;
+    }
+
+    /* Review Section */
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+    }
+    .stars { display: flex; justify-content: center; gap: 10px; margin: 14px 0; }
+    .star { font-size: 2rem; color: #3a3a44; cursor: pointer; transition: 0.15s; }
+    .star.active { color: var(--gold); transform: scale(1.1); }
+
+    /* Footer Credit */
+    .footer {
+      text-align: center;
+      padding: 26px 16px 18px;
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+    .credit-link {
+      display: inline-block;
+      margin-top: 8px;
+      text-decoration: none;
+      color: var(--gold);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 8px 14px;
+      border-radius: 10px;
+      line-height: 1.4;
+    }
+    .credit-link strong { display: block; font-size: 0.84rem; color: var(--gold); }
+    .credit-link span { font-size: 0.72rem; color: var(--text); opacity: 0.9; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Baba Dhaba</h1>
+        <p>Rewa Road, Govindgarh (M.P.) • Pure Taste</p>
+      </div>
+      <div class="table-badge" id="tableBadge">Table No. 1</div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tabMenuBtn" onclick="switchTab('menu')">🍽️ Order Menu</button>
+      <button class="tab-btn" id="tabReviewBtn" onclick="switchTab('review')">⭐ Give Review</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- MENU VIEW -->
+    <section id="menuView">
+      <input type="text" id="searchInput" class="search-box" placeholder="Search dishes (e.g., Paneer, Dal, Roti)..." oninput="renderMenu()" />
+      <div class="cat-bar" id="catBar"></div>
+      <div id="menuList"></div>
+    </section>
+
+    <!-- REVIEW VIEW -->
+    <section id="reviewView" class="hidden">
+      <div class="review-card">
+        <h2 style="text-align:center; color:var(--gold); font-size:1.15rem;">Rate Your Experience</h2>
+        <p style="text-align:center; color:var(--muted); font-size:0.84rem; margin-top:4px;">
+          Aapka feedback Baba Dhaba ko aur behtar banata hai!
+        </p>
+
+        <div class="stars" id="starContainer">
+          <span class="star active" onclick="setRating(1)">★</span>
+          <span class="star active" onclick="setRating(2)">★</span>
+          <span class="star active" onclick="setRating(3)">★</span>
+          <span class="star active" onclick="setRating(4)">★</span>
+          <span class="star active" onclick="setRating(5)">★</span>
+        </div>
+        <p id="ratingLabel" style="text-align:center; font-size:0.85rem; color:var(--gold); font-weight:600;">5 / 5 — Excellent!</p>
+
+        <label class="label">Your Name (Optional)</label>
+        <input type="text" id="revName" class="input" placeholder="Apna naam likhein" />
+
+        <label class="label">Your Review / Suggestion</label>
+        <textarea id="revText" rows="3" class="textarea" placeholder="Khana aur service kaisi lagi?"></textarea>
+
+        <button class="primary-btn" onclick="sendReview()">Submit Review on WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- FOOTER CREDIT -->
+    <footer class="footer">
+      <div>Baba Dhaba • Rewa Road, Govindgarh, M.P. 486550</div>
+      <a class="credit-link" href="https://aksempires.github.io/Kreon/" target="_blank" rel="noopener noreferrer">
+        <strong>Crafted by Kreon</strong>
+        <span>AKS TECHNOLOGY | An AKS Empire Venture</span>
+      </a>
+    </footer>
+  </main>
+
+  <!-- Sticky Cart Bar -->
+  <div class="cart-bar" id="cartBar" onclick="openCheckout()">
+    <span id="cartCountText">0 Items</span>
+    <span>View Order & Pay → <strong id="cartTotalText">₹0</strong></span>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Your Order (<span id="modalTableNo">Table 1</span>)</h2>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+      <div class="total-row">
+        <span>Grand Total</span>
+        <span id="modalTotal">₹0</span>
+      </div>
+
+      <label class="label">Cooking Instructions (Optional)</label>
+      <div class="chips" id="noteChips">
+        <span class="chip" onclick="toggleChip(this)">Kam Mirchi</span>
+        <span class="chip" onclick="toggleChip(this)">Extra Butter</span>
+        <span class="chip" onclick="toggleChip(this)">Bina Pyaaz-Lehsun</span>
+        <span class="chip" onclick="toggleChip(this)">Jaldi Lana</span>
+      </div>
+      <input type="text" id="customNote" class="input" placeholder="Koi aur instruction..." />
+
+      <label class="label">Customer Name (Optional)</label>
+      <input type="text" id="custName" class="input" placeholder="Apna naam likhein" />
+
+      <label class="label">Select Payment Option</label>
+      <div class="pay-options">
+        <div class="pay-card selected" id="payCounter" onclick="selectPayment('Pay at Counter')">
+          <strong>💵 Pay at Counter</strong>
+          <span>Cash / UPI after meal</span>
+        </div>
+        <div class="pay-card" id="payUPI" onclick="selectPayment('Online UPI')">
+          <strong>📱 Pay Now (UPI)</strong>
+          <span>GPay / PhonePe / Paytm</span>
+        </div>
+      </div>
+
+      <div class="upi-box" id="upiBox">
+        <div style="font-size:0.82rem; color:#bbf7d0;">
+          Step 1: Niche button dabakar UPI se payment karein.<br>
+          Step 2: Phir WhatsApp par order confirm bhejein.
+        </div>
+        <a id="upiPayLink" class="upi-btn" href="#">Pay ₹0 via UPI App</a>
+      </div>
+
+      <button class="primary-btn" onclick="sendOrderWhatsApp()">✅ Confirm & Send Order on WhatsApp</button>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================================
+    // EASY CONFIG: Change TABLE_NO here for Tables 1 to 6
+    // ==========================================================
+    const CONFIG = {
+      DHABA_NAME: "Baba Dhaba",
+      TABLE_NO: "1",                // <-- Change to "2", "3", "4", "5", "6" for other tables
+      WHATSAPP_NO: "918827063536",  // +91 88270 63536
+      UPI_ID: "8827063536@ybl"      // <-- Replace with Baba Dhaba's actual UPI ID
+    };
+
+    // Optional: also supports ?table=2 in URL automatically
+    const urlTable = new URLSearchParams(window.location.search).get("table");
+    const ACTIVE_TABLE = urlTable || CONFIG.TABLE_NO;
+
+    document.title = `${CONFIG.DHABA_NAME} | Table ${ACTIVE_TABLE} - Order & Review`;
+    document.getElementById("tableBadge").textContent = `Table No. ${ACTIVE_TABLE}`;
+    document.getElementById("modalTableNo").textContent = `Table No. ${ACTIVE_TABLE}`;
+
+    // Standard Baba Dhaba Menu (Edit prices/items easily)
+    const MENU = [
+      { id: 1, name: "Dal Tadka", cat: "Dal", price: 120, desc: "Desi ghee tadka yellow dal" },
+      { id: 2, name: "Dal Fry", cat: "Dal", price: 100, desc: "Classic dhaba style dal fry" },
+      { id: 3, name: "Dal Makhani", cat: "Dal", price: 150, desc: "Creamy slow-cooked black dal" },
+
+      { id: 4, name: "Paneer Butter Masala", cat: "Paneer & Sabji", price: 190, desc: "Rich tomato-butter gravy" },
+      { id: 5, name: "Kadhai Paneer", cat: "Paneer & Sabji", price: 200, desc: "Spicy capsicum & paneer" },
+      { id: 6, name: "Shahi Paneer", cat: "Paneer & Sabji", price: 190, desc: "Mild & creamy royal gravy" },
+      { id: 7, name: "Matar Paneer", cat: "Paneer & Sabji", price: 170, desc: "Home-style matar paneer" },
+      { id: 8, name: "Sev Tamatar", cat: "Paneer & Sabji", price: 130, desc: "MP special tangy sev sabji" },
+      { id: 9, name: "Mix Veg", cat: "Paneer & Sabji", price: 140, desc: "Seasonal vegetables dry/gravy" },
+      { id: 10, name: "Chana Masala", cat: "Paneer & Sabji", price: 130, desc: "Punjabi spiced chole" },
+
+      { id: 11, name: "Tandoori Roti", cat: "Roti & Naan", price: 12, desc: "Crisp clay-oven roti" },
+      { id: 12, name: "Butter Tandoori Roti", cat: "Roti & Naan", price: 18, desc: "Topped with fresh butter" },
+      { id: 13, name: "Tawa Roti", cat: "Roti & Naan", price: 10, desc: "Soft home-style phulka" },
+      { id: 14, name: "Butter Naan", cat: "Roti & Naan", price: 40, desc: "Soft tandoori butter naan" },
+      { id: 15, name: "Lachha Paratha", cat: "Roti & Naan", price: 40, desc: "Layered crispy paratha" },
+
+      { id: 16, name: "Plain Rice", cat: "Rice", price: 80, desc: "Steamed basmati rice" },
+      { id: 17, name: "Jeera Rice", cat: "Rice", price: 100, desc: "Cumin tempered rice" },
+      { id: 18, name: "Veg Pulao", cat: "Rice", price: 140, desc: "Fragrant vegetable pulao" },
+      { id: 19, name: "Veg Biryani", cat: "Rice", price: 160, desc: "Served with raita" },
+
+      { id: 20, name: "Roasted Papad", cat: "Sides & Drinks", price: 20, desc: "Crispy roasted papad" },
+      { id: 21, name: "Masala Papad", cat: "Sides & Drinks", price: 40, desc: "Onion-tomato masala topping" },
+      { id: 22, name: "Bundi Raita", cat: "Sides & Drinks", price: 60, desc: "Chilled spiced curd" },
+      { id: 23, name: "Masala Chaas", cat: "Sides & Drinks", price: 30, desc: "Refreshing buttermilk" },
+      { id: 24, name: "Sweet Lassi", cat: "Sides & Drinks", price: 50, desc: "Thick Punjabi lassi" },
+      { id: 25, name: "Mineral Water (1L)", cat: "Sides & Drinks", price: 20, desc: "Chilled drinking water" },
+      { id: 26, name: "Gulab Jamun (2 Pcs)", cat: "Sides & Drinks", price: 50, desc: "Hot sweet gulab jamun" }
+    ];
+
+    let cart = {};
+    let activeCategory = "All";
+    let paymentMode = "Pay at Counter";
+    let selectedRating = 5;
+
+    const categories = ["All", ...new Set(MENU.map(i => i.cat))];
+
+    function renderCategories() {
+      const bar = document.getElementById("catBar");
+      bar.innerHTML = categories.map(cat =>
+        `<button class="cat-pill ${cat === activeCategory ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+      ).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = MENU.filter(item => {
+        const matchCat = activeCategory === "All" || item.cat === activeCategory;
+        const matchSearch = item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const list = document.getElementById("menuList");
+      if (!filtered.length) {
+        list.innerHTML = `<p style="text-align:center; color:var(--muted); padding:30px 0;">Koi dish nahi mili.</p>`;
+        r
